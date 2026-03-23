@@ -1,0 +1,96 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-display: 'Syne', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+
+  --color-midnight: #0a0e14;
+  --color-slate-deep: #121820;
+  --color-slate-card: #1a222d;
+  --color-slate-muted: #8b9bb0;
+  --color-frost: #e8f4fc;
+  --color-accent: #38bdf8;
+  --color-accent-strong: #0ea5e9;
+  --color-accent-glow: rgba(56, 189, 248, 0.45);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-midnight text-frost antialiased font-sans;
+    margin: 0;
+    min-height: 100dvh;
+  }
+
+  ::selection {
+    @apply bg-accent/30 text-white;
+  }
+}
+
+@keyframes ripple-expand {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+.ripple-ring {
+  position: absolute;
+  border-radius: 9999px;
+  background: rgba(232, 244, 252, 0.35);
+  animation: ripple-expand 0.65s ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes shine-sweep {
+  0% {
+    transform: translateX(-120%) skewX(-12deg);
+  }
+  60%,
+  100% {
+    transform: translateX(220%) skewX(-12deg);
+  }
+}
+
+.catalog-shine {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.catalog-shine::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.12),
+    transparent
+  );
+  animation: shine-sweep 3.2s ease-in-out infinite;
+  opacity: 0;
+}
+
+.group:hover .catalog-shine::after {
+  opacity: 1;
+}
+
+@keyframes promo-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 12px rgba(56, 189, 248, 0);
+  }
+}
+
+.promo-cta-pulse {
+  animation: promo-pulse 2.4s ease-in-out infinite;
+}
